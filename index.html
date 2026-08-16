@@ -12,32 +12,48 @@
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--accent:#ff5c3a;--accent2:#ff8a70;--bg:#0f0f0f;--surface:#1a1a1a;--surface2:#242424;--border:#2e2e2e;--text:#f5f5f5;--muted:#888;--green:#4ade80;--purple:#a78bfa;}
+:root{--accent:#ff5c3a;--accent2:#ff8a70;--bg:#0f0f0f;--surface:#1a1a1a;--surface2:#242424;--border:#2e2e2e;--text:#f5f5f5;--muted:#888;--purple:#a78bfa;}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{max-width:100vw;overflow-x:hidden;}
 body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-weight:400;min-height:100vh;display:flex;flex-direction:column;}
 .screen{display:none;flex-direction:column;min-height:100vh;width:100%;}.screen.active{display:flex;}
-#welcome{justify-content:center;align-items:center;text-align:center;padding:48px 28px;background:var(--bg);position:relative;overflow:hidden;}
+
+/* WELCOME */
+#welcome{justify-content:center;align-items:center;text-align:center;padding:48px 24px;background:var(--bg);position:relative;overflow:hidden;}
 #welcome::before{content:'';position:absolute;top:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(255,92,58,0.1) 0%,transparent 70%);pointer-events:none;}
 #welcome::after{content:'';position:absolute;bottom:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(167,139,250,0.08) 0%,transparent 70%);pointer-events:none;}
-.badge{display:inline-block;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:24px;background:rgba(232,255,71,0.1);padding:6px 16px;border-radius:4px;border:1px solid rgba(232,255,71,0.2);}
+.badge{display:inline-block;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:24px;background:rgba(255,92,58,0.1);padding:6px 16px;border-radius:4px;border:1px solid rgba(255,92,58,0.2);}
 #welcome h1{font-family:'Syne',sans-serif;font-size:clamp(56px,16vw,108px);line-height:0.88;margin-bottom:6px;font-weight:800;letter-spacing:-2px;}
 #welcome h1 em{font-style:normal;color:var(--accent);display:block;}
 #welcome p{font-size:15px;color:var(--muted);line-height:1.8;max-width:300px;margin:20px auto 40px;font-weight:300;}
-.btn-primary{background:var(--accent);color:#ffffff;border:none;padding:16px 40px;font-family:'Inter',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;border-radius:4px;cursor:pointer;transition:all 0.2s;font-weight:600;}
-.btn-primary:hover{background:#ff7a5c;transform:scale(1.02);}
-.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);padding:12px 28px;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:1px;border-radius:4px;cursor:pointer;margin-top:12px;transition:all 0.2s;}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
-#setup{padding:56px 28px 40px;background:var(--bg);}
-.field-group{margin-bottom:28px;}
+.btn-primary{background:var(--accent);color:#fff;border:none;padding:16px 40px;font-family:'Inter',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;border-radius:4px;cursor:pointer;transition:all 0.2s;font-weight:600;}
+.btn-primary:active{background:#ff7a5c;transform:scale(0.98);}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);padding:12px 28px;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:1px;border-radius:4px;cursor:pointer;margin-top:12px;transition:all 0.2s;display:block;width:100%;max-width:260px;margin-left:auto;margin-right:auto;}
+.btn-ghost:active{border-color:var(--accent);color:var(--accent);}
+
+/* SETUP */
+#setup{background:var(--bg);overflow-y:auto;}
+.setup-inner{padding:56px 20px 40px;}
+.field-group{margin-bottom:24px;}
 .field-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px;display:block;}
 .field-input{width:100%;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:6px;font-family:'Inter',sans-serif;font-size:15px;color:var(--text);outline:none;transition:border-color 0.2s;}
 .field-input:focus{border-color:var(--accent);}
-.phase-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.phase-option{padding:14px 12px;border:1px solid var(--border);border-radius:6px;cursor:pointer;text-align:center;transition:all 0.2s;background:var(--surface);}
-.phase-option.selected{border-color:var(--accent);background:rgba(232,255,71,0.06);}
-.phase-option .phase-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px;}
-.phase-option .phase-days{font-size:11px;color:var(--muted);}
+
+/* HABIT PICKER */
+.habit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;}
+.habit-tile{padding:14px 12px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.15s;background:var(--surface);position:relative;}
+.habit-tile.selected{border-color:var(--accent);background:rgba(255,92,58,0.08);}
+.habit-tile-icon{font-size:20px;margin-bottom:6px;}
+.habit-tile-name{font-size:13px;font-weight:500;color:var(--text);line-height:1.3;}
+.habit-tile-sub{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.3;}
+.habit-tile .tick{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:3px;background:var(--accent);display:none;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;}
+.habit-tile.selected .tick{display:flex;}
+.setup-step{display:none;}.setup-step.active{display:block;}
+.step-indicator{display:flex;gap:6px;margin-bottom:32px;}
+.step-dot{flex:1;height:3px;border-radius:2px;background:var(--border);transition:background 0.3s;}
+.step-dot.done{background:var(--accent);}
+
+/* TRACKER */
 #tracker{background:var(--bg);flex:1;width:100%;overflow-x:hidden;}
 .tracker-header{background:var(--surface);padding:52px 20px 20px;position:relative;overflow:hidden;border-bottom:1px solid var(--border);width:100%;}
 .tracker-header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--accent),var(--accent2));}
@@ -46,20 +62,24 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-
 .day-display{font-family:'Syne',sans-serif;font-size:clamp(36px,11vw,52px);line-height:1;color:var(--text);font-weight:800;letter-spacing:-1px;}
 .day-display em{font-style:normal;color:var(--accent);}
 .date-display{font-size:13px;color:var(--muted);margin-top:4px;}
-.phase-badge{background:rgba(167,139,250,0.15);color:var(--purple);font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:4px;font-weight:600;border:1px solid rgba(167,139,250,0.2);}
-.progress-ring-wrap{display:flex;align-items:center;gap:16px;margin-top:4px;}
+.progress-ring-wrap{display:flex;align-items:center;gap:16px;}
 .ring-container{position:relative;width:52px;height:52px;flex-shrink:0;}
 .ring-container svg{transform:rotate(-90deg);}
 .ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--text);}
-.overall-progress{flex:1;}
+.overall-progress{flex:1;min-width:0;}
 .progress-meta{font-size:12px;color:var(--muted);margin-bottom:6px;}
 .day-bar-wrap{height:2px;background:var(--border);border-radius:2px;overflow:hidden;}
 .day-bar-fill{height:100%;background:linear-gradient(to right,var(--accent),var(--accent2));border-radius:2px;transition:width 0.6s ease;}
-.bottom-nav{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--border);display:flex;padding:10px 12px env(safe-area-inset-bottom, 20px);gap:6px;z-index:10;width:100%;}
-.nav-btn{flex:1;padding:12px 4px;border:none;border-radius:4px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;font-weight:600;white-space:nowrap;}
-.nav-secondary{background:var(--surface2);color:var(--muted);}
-.nav-secondary:hover,.nav-secondary.active{background:var(--accent);color:#ffffff;}
+
+/* BOTTOM NAV */
+.bottom-nav{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--border);display:flex;padding:10px 12px env(safe-area-inset-bottom,20px);gap:6px;z-index:10;width:100%;}
+.nav-btn{flex:1;padding:12px 4px;border:none;border-radius:4px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;font-weight:600;white-space:nowrap;background:var(--surface2);color:var(--muted);}
+.nav-btn.active{background:var(--accent);color:#fff;}
+
+/* TABS */
 .tab-content{display:none;}.tab-content.active{display:block;}
+
+/* CHECKLIST */
 .checklist-wrap{padding:16px 16px 8px;}
 .section-divider{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0 4px;margin-bottom:8px;margin-top:24px;}
 .check-card{background:var(--surface);border-radius:8px;overflow:hidden;margin-bottom:2px;border:1px solid var(--border);width:100%;}
@@ -68,46 +88,48 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-
 .check-item:active{background:var(--surface2);}
 .check-box{width:22px;height:22px;border:1.5px solid var(--border);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;background:transparent;}
 .check-item.done .check-box{background:var(--accent);border-color:var(--accent);}
-.check-item.done .check-box::after{content:'✓';color:#ffffff;font-size:12px;font-weight:700;}
+.check-item.done .check-box::after{content:'✓';color:#fff;font-size:12px;font-weight:700;}
 .check-item.done .check-label{opacity:0.3;}
-.check-label{flex:1;transition:opacity 0.2s;}
+.check-label{flex:1;transition:opacity 0.2s;min-width:0;}
 .check-title{font-size:15px;font-weight:500;color:var(--text);line-height:1.3;}
 .check-sub{font-size:12px;color:var(--muted);margin-top:2px;font-weight:300;}
-.check-tag{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#ffffff;background:var(--accent);padding:3px 8px;border-radius:3px;flex-shrink:0;font-weight:700;}
+
+/* STREAK */
 .streak-bar{margin:16px 16px 4px;background:var(--surface);border-radius:8px;border:1px solid var(--border);padding:14px 16px;display:flex;align-items:center;gap:12px;min-width:0;}
 .streak-dots{display:flex;gap:4px;flex:1;flex-wrap:wrap;min-width:0;overflow:hidden;}
-.streak-dot{width:10px;height:10px;border-radius:2px;background:var(--border);transition:background 0.3s;}
+.streak-dot{width:10px;height:10px;border-radius:2px;background:var(--border);transition:background 0.3s;flex-shrink:0;}
 .streak-dot.filled{background:var(--accent);}
 .streak-dot.today{background:var(--purple);box-shadow:0 0 0 2px rgba(167,139,250,0.3);}
 .streak-info{text-align:right;flex-shrink:0;}
 .streak-num{font-family:'Syne',sans-serif;font-size:28px;color:var(--text);line-height:1;font-weight:800;}
 .streak-label{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
-.calendar-wrap{padding:20px;}
+
+/* CALENDAR */
+.calendar-wrap{padding:16px;}
 .cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
 .cal-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;}
-.cal-nav{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:6px 14px;cursor:pointer;font-family:'Inter',sans-serif;font-size:16px;color:var(--muted);transition:all 0.2s;}
-.cal-nav:hover{border-color:var(--accent);color:var(--accent);}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-nav{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:6px 14px;cursor:pointer;font-size:16px;color:var(--muted);}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
 .cal-day-label{text-align:center;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:4px 0 8px;font-weight:600;}
-.cal-cell{aspect-ratio:1;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;position:relative;border:1px solid transparent;}
+.cal-cell{aspect-ratio:1;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all 0.15s;border:1px solid transparent;}
 .cal-cell:active{transform:scale(0.92);}
 .cal-cell.empty,.cal-cell.future{cursor:default;opacity:0.2;}
-.cal-cell.completed{background:rgba(232,255,71,0.1);border-color:rgba(232,255,71,0.3);}
+.cal-cell.completed{background:rgba(255,92,58,0.12);border-color:rgba(255,92,58,0.4);}
 .cal-cell.today-cell{border-color:var(--purple);background:rgba(167,139,250,0.1);}
 .cal-cell.viewing{background:var(--accent);}
-.cal-cell-num{font-size:13px;font-weight:500;color:var(--text);line-height:1;}
+.cal-cell-num{font-size:12px;font-weight:500;color:var(--text);line-height:1;}
 .cal-cell.completed .cal-cell-num{color:var(--accent);}
-.cal-cell.viewing .cal-cell-num{color:#ffffff;font-weight:700;}
-.cal-cell-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);margin-top:3px;}
-.cal-cell.viewing .cal-cell-dot{background:#0f0f0f;}
+.cal-cell.viewing .cal-cell-num{color:#fff;font-weight:700;}
+.cal-cell-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);margin-top:2px;}
+.cal-cell.viewing .cal-cell-dot{background:#fff;}
 .cal-legend{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap;}
 .cal-legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);}
 .cal-legend-dot{width:10px;height:10px;border-radius:2px;}
-.day-detail{margin-top:20px;background:var(--surface);border-radius:8px;border:1px solid var(--border);overflow:hidden;}
-.day-detail-header{background:var(--surface2);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
-.day-detail-title{font-family:'Syne',sans-serif;font-size:20px;color:var(--text);font-weight:700;}
+.day-detail{margin-top:16px;background:var(--surface);border-radius:8px;border:1px solid var(--border);overflow:hidden;}
+.day-detail-header{background:var(--surface2);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.day-detail-title{font-family:'Syne',sans-serif;font-size:18px;color:var(--text);font-weight:700;}
 .day-detail-date{font-size:12px;color:var(--muted);margin-top:2px;}
-.day-detail-edit{background:var(--accent);border:none;color:#ffffff;padding:6px 14px;border-radius:4px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:1px;cursor:pointer;text-transform:uppercase;font-weight:600;}
+.day-detail-edit{background:var(--accent);border:none;color:#fff;padding:6px 14px;border-radius:4px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:1px;cursor:pointer;text-transform:uppercase;font-weight:600;}
 .detail-check-row{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);}
 .detail-check-row:last-child{border-bottom:none;}
 .detail-dot{width:8px;height:8px;border-radius:2px;background:var(--border);flex-shrink:0;}
@@ -115,54 +137,95 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-
 .detail-check-name{font-size:14px;color:var(--text);}
 .detail-check-name.done{opacity:0.3;text-decoration:line-through;}
 .no-data{padding:32px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6;}
+
+/* OVERLAYS */
 .overlay{display:none;position:fixed;inset:0;z-index:100;}.overlay.show{display:flex;}
-#completeOverlay{justify-content:center;align-items:center;padding:32px;background:rgba(0,0,0,0.96);}
-.complete-card{background:#1a1a1a;border-radius:12px;padding:48px 36px;text-align:center;max-width:340px;width:100%;border:1px solid #333;}
-.big-check{width:72px;height:72px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:32px;color:#ffffff;font-weight:700;}
-.complete-card h3{font-family:'Syne',sans-serif;font-size:28px;margin-bottom:8px;font-weight:800;}
-.complete-card p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:32px;}
-#infoDrawer{flex-direction:column;}
 .drawer-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.7);}
-.drawer-sheet{position:absolute;bottom:0;left:0;right:0;background:var(--surface);border-radius:16px 16px 0 0;padding:20px 24px 48px;max-height:82vh;overflow-y:auto;border-top:1px solid var(--border);}
-.drawer-handle{width:40px;height:3px;background:var(--border);border-radius:2px;margin:0 auto 20px;}
+.drawer-sheet{position:absolute;bottom:0;left:0;right:0;background:var(--surface);border-radius:16px 16px 0 0;padding:20px 20px 48px;max-height:85vh;overflow-y:auto;border-top:1px solid var(--border);}
+.drawer-handle{width:40px;height:3px;background:var(--border);border-radius:2px;margin:0 auto 20px;cursor:pointer;}
 .drawer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
 .drawer-top h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;}
-.drawer-close{width:36px;height:36px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--muted);transition:all 0.2s;flex-shrink:0;}
-.drawer-close:hover{background:var(--accent);color:#ffffff;border-color:var(--accent);}
+.drawer-close{width:36px;height:36px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--muted);}
 .info-rule{padding:16px 0;border-bottom:1px solid var(--border);}
 .info-rule:last-child{border-bottom:none;}
 .info-rule-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;}
 .info-rule-body{font-size:13px;color:var(--muted);line-height:1.7;}
+
+/* COMPLETE OVERLAY */
+#completeOverlay{justify-content:center;align-items:center;padding:24px;background:rgba(0,0,0,0.97);}
+.complete-card{background:var(--surface);border-radius:16px;padding:40px 28px;text-align:center;max-width:360px;width:100%;border:1px solid var(--border);}
+.big-check{width:72px;height:72px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:32px;color:#fff;font-weight:700;}
+.complete-card h3{font-family:'Syne',sans-serif;font-size:28px;margin-bottom:8px;font-weight:800;}
+.complete-card p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:32px;}
+
+/* CELEBRATION OVERLAY */
+#celebrationOverlay{flex-direction:column;justify-content:center;align-items:center;padding:24px;background:#0f0f0f;overflow:hidden;}
+.celebration-inner{text-align:center;position:relative;z-index:2;width:100%;}
+.celebration-emoji{font-size:72px;margin-bottom:16px;display:block;animation:bounce 0.6s ease infinite alternate;}
+@keyframes bounce{from{transform:translateY(0);}to{transform:translateY(-12px);}}
+.celebration-inner h2{font-family:'Syne',sans-serif;font-size:clamp(40px,10vw,72px);font-weight:800;color:#fff;line-height:1;margin-bottom:12px;letter-spacing:-1px;}
+.celebration-inner h2 em{color:var(--accent);font-style:normal;display:block;}
+.celebration-inner p{font-size:16px;color:var(--muted);line-height:1.8;max-width:300px;margin:0 auto 40px;}
+.confetti{position:absolute;width:8px;height:8px;border-radius:2px;animation:fall linear infinite;}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
 .fade-in{animation:fadeUp 0.4s ease both;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
-
 </style>
-</head>
 </head>
 <body>
 
+<!-- WELCOME -->
 <div id="welcome" class="screen active">
   <div class="badge">75 Days · For Her</div>
   <h1>75 <em>Strong</em></h1>
-  <p>Discipline that works <em>with</em> your biology. Built for hormones, cortisol, and fertility.</p>
+  <p>Your challenge. Your rules. Built around your biology.</p>
   <button class="btn-primary" onclick="loadExisting()">Log today</button>
   <button class="btn-ghost" onclick="goTo('setup')">Start new program</button>
 </div>
 
-<div id="setup" class="screen" style="padding:56px 28px 40px;background:var(--bg);">
-  <button onclick="goTo('welcome')" style="font-size:12px;color:var(--muted);cursor:pointer;letter-spacing:1px;text-transform:uppercase;background:none;border:none;font-family:'Inter',sans-serif;margin-bottom:24px;display:flex;align-items:center;gap:8px;padding:0;">← Back</button>
-  <h2 style="font-family:'Syne',sans-serif;font-size:32px;margin-bottom:6px;font-weight:800;">Set up your 75</h2>
-  <p style="font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:36px;">Takes 30 seconds.</p>
-  <div class="field-group"><label class="field-label">Your name</label><input class="field-input" type="text" id="userName" placeholder="e.g. Sophia"/></div>
-  <div class="field-group"><label class="field-label">Program start date</label><input class="field-input" type="date" id="startDate"/></div>
-  <div class="field-group"><label class="field-label">Last period start date</label><input class="field-input" type="date" id="lastPeriodDate"/></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;">
-    <div><label class="field-label">Cycle length (days)</label><input class="field-input" type="number" id="cycleLength" value="28" min="21" max="40"/></div>
-    <div><label class="field-label">Period length (days)</label><input class="field-input" type="number" id="periodLength" value="5" min="2" max="10"/></div>
+<!-- SETUP -->
+<div id="setup" class="screen">
+  <div class="setup-inner">
+    <button onclick="goTo('welcome')" style="font-size:12px;color:var(--muted);cursor:pointer;letter-spacing:1px;text-transform:uppercase;background:none;border:none;font-family:'Inter',sans-serif;margin-bottom:24px;display:flex;align-items:center;gap:8px;padding:0;">← Back</button>
+
+    <!-- Step indicators -->
+    <div class="step-indicator" id="stepIndicator">
+      <div class="step-dot done" id="dot0"></div>
+      <div class="step-dot" id="dot1"></div>
+      <div class="step-dot" id="dot2"></div>
+    </div>
+
+    <!-- Step 1: Basics -->
+    <div class="setup-step active" id="step0">
+      <h2 style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:6px;">Let's set up your 75</h2>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:28px;line-height:1.6;">A few basics first.</p>
+      <div class="field-group"><label class="field-label">Your name</label><input class="field-input" type="text" id="userName" placeholder="e.g. Sophia"/></div>
+      <div class="field-group"><label class="field-label">Start date</label><input class="field-input" type="date" id="startDate"/></div>
+      <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="nextStep(0)">Next →</button>
+    </div>
+
+    <!-- Step 2: Pick habits -->
+    <div class="setup-step" id="step1">
+      <h2 style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:6px;">Pick your habits</h2>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;">Choose what you'll commit to. No minimums — your challenge, your rules.</p>
+      <div class="habit-grid" id="habitGrid"></div>
+      <p style="font-size:12px;color:var(--muted);margin-top:16px;text-align:center;" id="habitCount">0 selected</p>
+      <button class="btn-primary" style="width:100%;margin-top:16px;" onclick="nextStep(1)">Next →</button>
+      <button class="btn-ghost" style="margin-top:8px;" onclick="prevStep(1)">← Back</button>
+    </div>
+
+    <!-- Step 3: Confirm -->
+    <div class="setup-step" id="step2">
+      <h2 style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:6px;">You're ready.</h2>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:28px;line-height:1.6;">Here's what you've committed to for 75 days.</p>
+      <div id="confirmList" style="background:var(--surface);border-radius:8px;border:1px solid var(--border);overflow:hidden;margin-bottom:24px;"></div>
+      <button class="btn-primary" style="width:100%;" onclick="startProgram()">Start 75 Strong 🔥</button>
+      <button class="btn-ghost" style="margin-top:8px;" onclick="prevStep(2)">← Change habits</button>
+    </div>
   </div>
-  <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="startProgram()">Start 75 Strong</button>
 </div>
 
+<!-- TRACKER -->
 <div id="tracker" class="screen">
   <div class="tracker-header">
     <div class="header-top">
@@ -171,13 +234,16 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-
         <div class="day-display">Day <em id="dayNum">1</em></div>
         <div class="date-display" id="dateDisplay">—</div>
       </div>
-      <div class="phase-badge" id="phaseBadge" onclick="showPhaseModal()" style="cursor:pointer;" title="Tap to update">Follicular ✎</div>
+      <div style="text-align:right;">
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Progress</div>
+        <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text);" id="daysLeftLabel">—</div>
+      </div>
     </div>
     <div class="progress-ring-wrap">
       <div class="ring-container">
         <svg width="52" height="52" viewBox="0 0 52 52">
-          <circle cx="26" cy="26" r="21" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="4"/>
-          <circle cx="26" cy="26" r="21" fill="none" stroke="var(--clay)" stroke-width="4" stroke-dasharray="132" stroke-dashoffset="132" stroke-linecap="round" id="dayRing" style="transition:stroke-dashoffset 0.6s ease;"/>
+          <circle cx="26" cy="26" r="21" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4"/>
+          <circle cx="26" cy="26" r="21" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="132" stroke-dashoffset="132" stroke-linecap="round" id="dayRing" style="transition:stroke-dashoffset 0.6s ease;"/>
         </svg>
         <div class="ring-text" id="ringPct">0%</div>
       </div>
@@ -188,47 +254,25 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-
     </div>
   </div>
 
+  <!-- TODAY TAB -->
   <div id="tabToday" class="tab-content active">
-    <div style="padding:16px 20px 0;">
+    <div style="padding:16px 16px 0;">
       <div class="streak-bar">
         <div class="streak-dots" id="streakDots"></div>
-        <div class="streak-info"><div class="streak-num" id="streakNum">0</div><div class="streak-label">day streak</div></div>
+        <div class="streak-info"><div class="streak-num" id="streakNum">0</div><div class="streak-label">streak</div></div>
       </div>
     </div>
-    <div class="checklist-wrap">
-      <div class="section-divider">Movement</div>
-      <div class="check-card">
-        <div class="check-item" onclick="toggle(this,0)"><div class="check-box"></div><div class="check-label"><div class="check-title">Workout session</div><div class="check-sub" id="workoutSub">45–60 min · matched to your phase</div></div><div class="check-tag">Phase</div></div>
-        <div class="check-item" onclick="toggle(this,1)"><div class="check-box"></div><div class="check-label"><div class="check-title">Outdoor walk</div><div class="check-sub">20–30 min · natural light</div></div></div>
-      </div>
-      <div class="section-divider">Nourishment</div>
-      <div class="check-card">
-        <div class="check-item" onclick="toggle(this,2)"><div class="check-box"></div><div class="check-label"><div class="check-title">Healthy eating</div><div class="check-sub">Balance hormones · avoid artificial</div></div></div>
-        <div class="check-item" onclick="toggle(this,3)"><div class="check-box"></div><div class="check-label"><div class="check-title">3 litres of water</div><div class="check-sub">Herbal teas count · 1 coffee max before noon</div></div></div>
-        <div class="check-item" onclick="toggle(this,4)"><div class="check-box"></div><div class="check-label"><div class="check-title">No alcohol</div><div class="check-sub">Non-negotiable for 75 days</div></div></div>
-        <div class="check-item" onclick="toggle(this,5)"><div class="check-box"></div><div class="check-label"><div class="check-title">Daily supplements</div><div class="check-sub">Omega-3 · ubiquinol · folate · magnesium · iron</div></div></div>
-        <div class="check-item" onclick="toggle(this,6)"><div class="check-box"></div><div class="check-label"><div class="check-title">Dinner 3hrs before bed</div><div class="check-sub">Supports HRV and sleep quality</div></div></div>
-      </div>
-      <div class="section-divider">Mind & Recovery</div>
-      <div class="check-card">
-        <div class="check-item" onclick="toggle(this,7)"><div class="check-box"></div><div class="check-label"><div class="check-title">10 min stress practice</div><div class="check-sub">Meditation or breathwork</div></div><div class="check-tag">Cortisol</div></div>
-        <div class="check-item" onclick="toggle(this,8)"><div class="check-box"></div><div class="check-label"><div class="check-title">10 pages read</div><div class="check-sub">Real book · no screens 30 min before bed</div></div></div>
-        <div class="check-item" onclick="toggle(this,9)"><div class="check-box"></div><div class="check-label"><div class="check-title">Same bed/wake time ±30min</div><div class="check-sub">Anchors cortisol rhythm and HRV</div></div></div>
-      </div>
-      <div class="section-divider">Cycle Tracking</div>
-      <div class="check-card">
-        <div class="check-item" onclick="toggle(this,10)"><div class="check-box"></div><div class="check-label"><div class="check-title">Daily cycle log</div><div class="check-sub">Track on Clue</div></div><div class="check-tag">Key</div></div>
-      </div>
-    </div>
+    <div class="checklist-wrap" id="checklistWrap"></div>
     <div style="margin:0 16px 28px;background:var(--surface);border-radius:8px;border:1px solid var(--border);padding:16px;">
       <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px;">Daily notes</div>
-      <textarea id="dayNotes" oninput="saveNotes()" placeholder="Macros · calories · anything else…" style="width:100%;padding:12px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;font-family:'Inter',sans-serif;font-size:14px;color:var(--text);resize:none;outline:none;height:100px;line-height:1.6;"></textarea>
+      <textarea id="dayNotes" oninput="saveNotes()" placeholder="Macros · calories · anything else…" style="width:100%;padding:12px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;font-family:'Inter',sans-serif;font-size:14px;color:var(--text);resize:none;outline:none;height:90px;line-height:1.6;"></textarea>
     </div>
     <div style="margin:0 16px 32px;">
       <button class="btn-primary" style="width:100%;padding:18px;" onclick="completeDay()">Complete day ✓</button>
     </div>
   </div>
 
+  <!-- CALENDAR TAB -->
   <div id="tabCalendar" class="tab-content">
     <div class="calendar-wrap">
       <div class="cal-header">
@@ -238,175 +282,262 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-
       </div>
       <div class="cal-grid" id="calGrid"></div>
       <div class="cal-legend">
-        <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(196,123,90,0.3);border:1.5px solid var(--clay);"></div>Completed</div>
-        <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(201,169,110,0.2);border:1.5px solid var(--gold);"></div>Today</div>
-        <div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--deep);"></div>Viewing</div>
+        <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(255,92,58,0.3);border:1px solid var(--accent);"></div>Completed</div>
+        <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(167,139,250,0.2);border:1px solid var(--purple);"></div>Today</div>
       </div>
       <div class="day-detail" id="dayDetail" style="display:none;"></div>
     </div>
   </div>
 
   <div class="bottom-nav">
-    <button class="nav-btn nav-secondary active" id="navToday" onclick="switchTab('today')">Today</button>
-    <button class="nav-btn nav-secondary" id="navCal" onclick="switchTab('calendar')">Calendar</button>
-    <button class="nav-btn nav-secondary" onclick="showInfo()">Rules</button>
+    <button class="nav-btn active" id="navToday" onclick="switchTab('today')">Today</button>
+    <button class="nav-btn" id="navCal" onclick="switchTab('calendar')">Calendar</button>
+    <button class="nav-btn" onclick="showInfo()">Rules</button>
   </div>
 </div>
 
+<!-- COMPLETE DAY OVERLAY -->
 <div class="overlay" id="completeOverlay">
   <div class="complete-card fade-in">
     <div class="big-check">✓</div>
     <h3>Day <span id="completeDayNum">1</span> done.</h3>
-    <p id="completeMsg">One day stronger. Tomorrow, same thing.</p>
+    <p id="completeMsg">One day stronger.</p>
     <button class="btn-primary" style="width:100%" onclick="nextDay()">See tomorrow →</button>
   </div>
 </div>
 
-<div class="overlay" id="phaseModal" style="flex-direction:column;justify-content:flex-end;">
-  <div class="drawer-backdrop" onclick="hidePhaseModal()"></div>
-  <div class="drawer-sheet">
-    <div class="drawer-handle"></div>
-    <div class="drawer-top">
-      <h3>Update cycle</h3>
-      <button class="drawer-close" onclick="hidePhaseModal()">✕</button>
-    </div>
-    <div style="margin-bottom:20px;">
-      <label class="field-label">Last period start date</label>
-      <input class="field-input" type="date" id="modalLastPeriod"/>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;">
-      <div><label class="field-label">Cycle length</label><input class="field-input" type="number" id="modalCycleLength" min="21" max="40"/></div>
-      <div><label class="field-label">Period length</label><input class="field-input" type="number" id="modalPeriodLength" min="2" max="10"/></div>
-    </div>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:20px;line-height:1.6;">Auto-calculates your phase daily. Override below if needed.</p>
-    <label class="field-label">Manual override (optional)</label>
-    <div class="phase-options" style="margin-bottom:24px;" id="modalPhaseOptions">
-      <div class="phase-option" onclick="selectModalPhase(this,'Menstrual')"><div class="phase-name">Menstrual</div><div class="phase-days">Days 1–5</div></div>
-      <div class="phase-option" onclick="selectModalPhase(this,'Follicular')"><div class="phase-name">Follicular</div><div class="phase-days">Days 6–13</div></div>
-      <div class="phase-option" onclick="selectModalPhase(this,'Ovulation')"><div class="phase-name">Ovulation</div><div class="phase-days">Days 14–16</div></div>
-      <div class="phase-option" onclick="selectModalPhase(this,'Luteal')"><div class="phase-name">Luteal</div><div class="phase-days">Days 17–28</div></div>
-    </div>
-    <button class="btn-primary" style="width:100%;" onclick="savePhaseModal()">Update</button>
+<!-- CELEBRATION OVERLAY (day 75 complete) -->
+<div class="overlay" id="celebrationOverlay">
+  <div id="confettiContainer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+  <div class="celebration-inner fade-in">
+    <span class="celebration-emoji">🏆</span>
+    <h2>You did it. <em>75 Strong.</em></h2>
+    <p>75 days of showing up for yourself. That's not a streak — that's a new version of you.</p>
+    <button class="btn-primary" style="padding:18px 40px;font-size:14px;" onclick="hideCelebration()">Carry it forward →</button>
   </div>
 </div>
 
+<!-- RULES DRAWER -->
 <div class="overlay" id="infoDrawer" style="flex-direction:column;">
   <div class="drawer-backdrop" onclick="hideInfo()"></div>
   <div class="drawer-sheet">
-    <div class="drawer-handle" onclick="hideInfo()" style="cursor:pointer;"></div>
+    <div class="drawer-handle" onclick="hideInfo()"></div>
     <div class="drawer-top">
-      <h3>The 6 Rules</h3>
+      <h3>Your rules</h3>
       <button class="drawer-close" onclick="hideInfo()">✕</button>
     </div>
-    <div class="info-rule"><div class="info-rule-title">Movement <span style="color:var(--accent);font-size:12px;">Phase-adapted</span></div><div class="info-rule-body">One structured workout (45–60 min) + daily outdoor walk. Max 3 HIIT sessions per week. During luteal: reduce intensity, favour strength or yoga.</div></div>
-    <div class="info-rule"><div class="info-rule-title">Eat to nourish</div><div class="info-rule-body">3 meals, no skipping. Prioritise protein (1.6–2g/kg), healthy fats, complex carbs. No calorie deficit. No alcohol for 75 days.</div></div>
-    <div class="info-rule"><div class="info-rule-title">3 litres of water</div><div class="info-rule-body">Herbal teas count. Limit caffeine to 1 cup before noon. Add electrolytes if training hard.</div></div>
-    <div class="info-rule"><div class="info-rule-title">Read 10 pages</div><div class="info-rule-body">Real book only. No screens 30 min before bed — cortisol and melatonin are linked.</div></div>
-    <div class="info-rule"><div class="info-rule-title">Stress practice <span style="color:var(--accent);font-size:12px;">Cortisol-critical</span></div><div class="info-rule-body">10 min daily: breathwork, meditation, or journaling. 7–9 hours sleep. Cold exposure optional — follicular phase only.</div></div>
-    <div class="info-rule"><div class="info-rule-title">Track your cycle <span style="color:var(--purple);font-size:12px;">The key one</span></div><div class="info-rule-body">Log energy, mood, discharge, and symptoms daily. Adjust training by phase. Note any cycle length changes — they're data.</div></div>
+    <div id="rulesContent"></div>
     <button class="btn-primary" style="width:100%;margin-top:24px;" onclick="hideInfo()">Close</button>
   </div>
 </div>
 
 <script>
-const CHECK_LABELS=['Workout session','Outdoor walk','Healthy eating','3 litres of water','No alcohol','Daily supplements','Dinner 3hrs before bed','10 min stress practice','10 pages read','Same bed/wake time ±30min','Daily cycle log'];
-const PHASE_WORKOUT={Menstrual:'Gentle yoga or walking only today',Follicular:'Strength or HIIT — your energy is high',Ovulation:'Moderate intensity — protect this window',Luteal:'Strength or Pilates — avoid overloading'};
-const COMPLETE_MSGS={Menstrual:'Rest is strength. Your body is doing important work.',Follicular:"You're in your power phase. Make it count.",Ovulation:'Peak window — protect your energy tonight.',Luteal:"Luteal discipline is the hardest. That's why it matters most."};
+// ── ALL POSSIBLE HABITS ──
+const ALL_HABITS = [
+  {id:'workout',    icon:'🏋️', name:'Workout session',        sub:'45–60 min structured movement',      cat:'Movement'},
+  {id:'walk',       icon:'🚶', name:'Outdoor walk',            sub:'20–30 min · natural light',           cat:'Movement'},
+  {id:'steps',      icon:'👟', name:'10k steps',               sub:'Daily step goal',                     cat:'Movement'},
+  {id:'eat',        icon:'🥗', name:'Healthy eating',          sub:'Balance hormones · avoid artificial', cat:'Nourishment'},
+  {id:'water',      icon:'💧', name:'3 litres of water',       sub:'Herbal teas count',                   cat:'Nourishment'},
+  {id:'noalcohol',  icon:'🚫', name:'No alcohol',              sub:'Non-negotiable commitment',           cat:'Nourishment'},
+  {id:'supps',      icon:'💊', name:'Daily supplements',       sub:'Omega-3 · ubiquinol · magnesium',     cat:'Nourishment'},
+  {id:'noCaffeine', icon:'☕', name:'No caffeine after noon',  sub:'Supports sleep and HRV',              cat:'Nourishment'},
+  {id:'dinner',     icon:'🍽️', name:'Dinner 3hrs before bed', sub:'Supports HRV and sleep quality',      cat:'Nourishment'},
+  {id:'stress',     icon:'🧘', name:'10 min stress practice',  sub:'Meditation or breathwork',            cat:'Mind'},
+  {id:'read',       icon:'📖', name:'10 pages read',           sub:'Real book · no screens before bed',   cat:'Mind'},
+  {id:'sleep',      icon:'😴', name:'Same bed/wake time',      sub:'±30 min · anchors cortisol rhythm',   cat:'Mind'},
+  {id:'journal',    icon:'✏️', name:'Journaling',              sub:'5–10 min free writing',               cat:'Mind'},
+  {id:'gratitude',  icon:'🙏', name:'Gratitude practice',      sub:'3 things daily',                      cat:'Mind'},
+  {id:'noSocial',   icon:'📵', name:'No social media after 9pm', sub:'Protects sleep and cortisol',       cat:'Mind'},
+  {id:'skincare',   icon:'✨', name:'Skincare routine',        sub:'AM + PM · consistency compounds',     cat:'Self-care'},
+  {id:'cycle',      icon:'🌙', name:'Daily cycle log',         sub:'Track on Clue',                       cat:'Self-care'},
+  {id:'coldwater',  icon:'🧊', name:'Cold water on face/wrists', sub:'Morning reset',                     cat:'Self-care'},
+];
 
-let state={name:'',startDate:null,currentDay:1,phase:'Follicular',phaseOverride:null,lastPeriodDate:null,cycleLength:28,periodLength:5,completedDays:[],dayData:{}};
-let calViewDate=new Date();
-let viewingDay=null;
-let modalPhaseOverride=null;
+const COMPLETE_MSGS = [
+  'One day stronger.',
+  'Consistency is the whole game.',
+  'You showed up. That\'s everything.',
+  'Another day in the bank.',
+  'This is what discipline looks like.',
+  'Small choices, big results.',
+  'You\'re building something real.',
+];
 
-// ── PHASE CALCULATION ──
-function calcPhase(lastPeriod, cycleLen, periodLen){
-  const today=new Date(); today.setHours(0,0,0,0);
-  const lp=new Date(lastPeriod); lp.setHours(0,0,0,0);
-  let dayOfCycle=((today-lp)/86400000 % cycleLen);
-  if(dayOfCycle<0) dayOfCycle+=cycleLen;
-  dayOfCycle=Math.floor(dayOfCycle)+1;
-  const ovulationDay=cycleLen-14;
-  if(dayOfCycle<=periodLen) return {phase:'Menstrual',day:dayOfCycle};
-  if(dayOfCycle<=ovulationDay-1) return {phase:'Follicular',day:dayOfCycle};
-  if(dayOfCycle<=ovulationDay+1) return {phase:'Ovulation',day:dayOfCycle};
-  return {phase:'Luteal',day:dayOfCycle};
+let state = {
+  name:'', startDate:null, currentDay:1,
+  selectedHabits:[], completedDays:[], dayData:{}
+};
+let calViewDate = new Date();
+let viewingDay = null;
+let currentStep = 0;
+let tempSelectedHabits = [];
+
+// ── NAV ──
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
 }
-
-function getCurrentPhase(){
-  if(state.phaseOverride) return state.phaseOverride;
-  if(state.lastPeriodDate){
-    return calcPhase(state.lastPeriodDate, state.cycleLength, state.periodLength).phase;
-  }
-  return state.phase;
-}
-
-function goTo(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
 
 function switchTab(tab){
-  document.getElementById('tabToday').classList.toggle('active',tab==='today');
-  document.getElementById('tabCalendar').classList.toggle('active',tab==='calendar');
-  document.getElementById('navToday').classList.toggle('active',tab==='today');
-  document.getElementById('navCal').classList.toggle('active',tab==='calendar');
-  if(tab==='calendar')renderCalendar();
+  document.getElementById('tabToday').classList.toggle('active', tab==='today');
+  document.getElementById('tabCalendar').classList.toggle('active', tab==='calendar');
+  document.getElementById('navToday').classList.toggle('active', tab==='today');
+  document.getElementById('navCal').classList.toggle('active', tab==='calendar');
+  if(tab==='calendar') renderCalendar();
+}
+
+// ── SETUP STEPS ──
+function nextStep(from){
+  if(from===0){
+    const name=document.getElementById('userName').value.trim();
+    const date=document.getElementById('startDate').value;
+    if(!name||!date){alert('Please enter your name and start date.');return;}
+    renderHabitPicker();
+  }
+  if(from===1){
+    if(tempSelectedHabits.length===0){alert('Pick at least one habit!');return;}
+    renderConfirmList();
+  }
+  document.getElementById('step'+from).classList.remove('active');
+  document.getElementById('step'+(from+1)).classList.add('active');
+  document.getElementById('dot'+(from+1)).classList.add('done');
+  currentStep=from+1;
+}
+
+function prevStep(from){
+  document.getElementById('step'+from).classList.remove('active');
+  document.getElementById('step'+(from-1)).classList.add('active');
+  currentStep=from-1;
+}
+
+function renderHabitPicker(){
+  const grid=document.getElementById('habitGrid');
+  grid.innerHTML='';
+  const cats=[...new Set(ALL_HABITS.map(h=>h.cat))];
+  cats.forEach(cat=>{
+    const label=document.createElement('div');
+    label.style.cssText='grid-column:1/-1;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:16px;margin-bottom:4px;';
+    label.textContent=cat;
+    grid.appendChild(label);
+    ALL_HABITS.filter(h=>h.cat===cat).forEach(habit=>{
+      const tile=document.createElement('div');
+      tile.className='habit-tile'+(tempSelectedHabits.includes(habit.id)?' selected':'');
+      tile.innerHTML=`<div class="tick">✓</div><div class="habit-tile-icon">${habit.icon}</div><div class="habit-tile-name">${habit.name}</div><div class="habit-tile-sub">${habit.sub}</div>`;
+      tile.onclick=()=>toggleHabit(tile, habit.id);
+      grid.appendChild(tile);
+    });
+  });
+  updateHabitCount();
+}
+
+function toggleHabit(tile, id){
+  const idx=tempSelectedHabits.indexOf(id);
+  if(idx>-1){tempSelectedHabits.splice(idx,1);tile.classList.remove('selected');}
+  else{tempSelectedHabits.push(id);tile.classList.add('selected');}
+  updateHabitCount();
+}
+
+function updateHabitCount(){
+  const n=tempSelectedHabits.length;
+  document.getElementById('habitCount').textContent=n===0?'None selected yet':n===1?'1 habit selected':`${n} habits selected`;
+}
+
+function renderConfirmList(){
+  const list=document.getElementById('confirmList');
+  list.innerHTML='';
+  tempSelectedHabits.forEach(id=>{
+    const h=ALL_HABITS.find(x=>x.id===id);
+    if(!h) return;
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);';
+    row.innerHTML=`<span style="font-size:18px;">${h.icon}</span><span style="font-size:14px;color:var(--text);">${h.name}</span>`;
+    list.appendChild(row);
+  });
+  // Remove last border
+  if(list.lastChild) list.lastChild.style.borderBottom='none';
 }
 
 function startProgram(){
   const name=document.getElementById('userName').value.trim();
   const date=document.getElementById('startDate').value;
-  const lastPeriod=document.getElementById('lastPeriodDate').value;
-  const cycleLen=parseInt(document.getElementById('cycleLength').value)||28;
-  const periodLen=parseInt(document.getElementById('periodLength').value)||5;
-  if(!name||!date||!lastPeriod){alert('Please fill in all fields.');return;}
   state.name=name;
   state.startDate=new Date(date+'T00:00:00');
-  state.lastPeriodDate=lastPeriod;
-  state.cycleLength=cycleLen;
-  state.periodLength=periodLen;
-  state.phase=getCurrentPhase();
-  state.phaseOverride=null;
-  save();renderTracker();goTo('tracker');
+  state.selectedHabits=tempSelectedHabits.slice();
+  state.completedDays=[];
+  state.dayData={};
+  state.currentDay=1;
+  save();
+  renderChecklist();
+  renderTracker();
+  goTo('tracker');
 }
 
-function loadExisting(){
-  const saved=localStorage.getItem('75strong');
-  if(saved){
-    state=JSON.parse(saved);
-    state.startDate=new Date(state.startDate);
-    if(!state.dayData)state.dayData={};
-    if(!state.cycleLength)state.cycleLength=28;
-    if(!state.periodLength)state.periodLength=5;
-    renderTracker();goTo('tracker');
-  } else alert('No saved progress found. Start a new program!');
-}
-
+// ── TRACKER ──
 function renderTracker(){
   const day=state.currentDay;
-  const phase=getCurrentPhase();
   document.getElementById('dayNum').textContent=day;
   document.getElementById('completeDayNum').textContent=day;
   document.getElementById('dayProgress').textContent=day;
-  const cycleInfo=state.lastPeriodDate?calcPhase(state.lastPeriodDate,state.cycleLength,state.periodLength):null;
-  const cycleDayStr=cycleInfo?` · Cycle day ${cycleInfo.day}`:'';
-  document.getElementById('phaseBadge').textContent=phase+(state.phaseOverride?' ✎':' ✎');
-  document.getElementById('workoutSub').textContent=PHASE_WORKOUT[phase];
-  const d=new Date(state.startDate);d.setDate(d.getDate()+day-1);
-  document.getElementById('dateDisplay').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+cycleDayStr;
+  const left=75-day+1;
+  document.getElementById('daysLeftLabel').textContent=left>0?left+' left':'Done!';
+  const d=new Date(state.startDate); d.setDate(d.getDate()+day-1);
+  document.getElementById('dateDisplay').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
   document.getElementById('dayBarFill').style.width=((day/75)*100)+'%';
-  renderStreak();loadDayChecks(day);loadDayCycleLog(day);
+  renderStreak();
+  loadDayChecks(day);
+  loadDayCycleLog(day);
 }
 
 function renderStreak(){
-  const dots=document.getElementById('streakDots');dots.innerHTML='';
+  const dots=document.getElementById('streakDots');
+  dots.innerHTML='';
   const show=Math.min(state.currentDay,15);
-  for(let i=0;i<show;i++){const d=document.createElement('div');d.className='streak-dot';const n=state.currentDay-show+i+1;if(n===state.currentDay)d.classList.add('today');else if(state.completedDays.includes(n))d.classList.add('filled');dots.appendChild(d);}
-  let s=0;for(let i=state.currentDay-1;i>=1;i--){if(state.completedDays.includes(i))s++;else break;}
+  for(let i=0;i<show;i++){
+    const d=document.createElement('div');
+    d.className='streak-dot';
+    const n=state.currentDay-show+i+1;
+    if(n===state.currentDay) d.classList.add('today');
+    else if(state.completedDays.includes(n)) d.classList.add('filled');
+    dots.appendChild(d);
+  }
+  let s=0;
+  for(let i=state.currentDay-1;i>=1;i--){if(state.completedDays.includes(i))s++;else break;}
   document.getElementById('streakNum').textContent=s;
+}
+
+// ── DYNAMIC CHECKLIST ──
+function renderChecklist(){
+  const wrap=document.getElementById('checklistWrap');
+  wrap.innerHTML='';
+  if(!state.selectedHabits||state.selectedHabits.length===0) return;
+  const cats=[...new Set(state.selectedHabits.map(id=>ALL_HABITS.find(h=>h.id===id)?.cat).filter(Boolean))];
+  cats.forEach(cat=>{
+    const habitsInCat=state.selectedHabits.map((id,idx)=>({...ALL_HABITS.find(h=>h.id===id),idx})).filter(h=>h&&h.cat===cat);
+    if(!habitsInCat.length) return;
+    const div=document.createElement('div');
+    div.innerHTML=`<div class="section-divider">${cat}</div>`;
+    const card=document.createElement('div');
+    card.className='check-card';
+    habitsInCat.forEach(h=>{
+      const item=document.createElement('div');
+      item.className='check-item';
+      item.dataset.idx=h.idx;
+      item.innerHTML=`<div class="check-box"></div><div class="check-label"><div class="check-title">${h.name}</div><div class="check-sub">${h.sub}</div></div>`;
+      item.onclick=()=>toggle(item,h.idx);
+      card.appendChild(item);
+    });
+    div.appendChild(card);
+    wrap.appendChild(div);
+  });
+  updateRing();
 }
 
 function toggle(el,idx){
   const day=viewingDay||state.currentDay;
-  if(!state.dayData[day])state.dayData[day]={checks:[],notes:''};
-  if(!Array.isArray(state.dayData[day].checks))state.dayData[day].checks=[];
+  if(!state.dayData[day]) state.dayData[day]={checks:[],notes:''};
+  if(!Array.isArray(state.dayData[day].checks)) state.dayData[day].checks=[];
   const checks=state.dayData[day].checks;
   const pos=checks.indexOf(idx);
   if(pos>-1){checks.splice(pos,1);el.classList.remove('done');}
@@ -416,138 +547,185 @@ function toggle(el,idx){
 
 function loadDayChecks(day){
   const checks=(state.dayData[day]&&state.dayData[day].checks)||[];
-  document.querySelectorAll('.check-item').forEach((el,idx)=>el.classList.toggle('done',checks.includes(idx)));
+  document.querySelectorAll('.check-item').forEach(el=>{
+    const idx=parseInt(el.dataset.idx);
+    el.classList.toggle('done', checks.includes(idx));
+  });
   updateRing();
 }
 
 function loadDayCycleLog(day){
   const data=state.dayData[day]||{};
-  document.getElementById('dayNotes').value=data.notes||'';
+  const n=document.getElementById('dayNotes');
+  if(n) n.value=data.notes||'';
 }
 
 function updateRing(){
-  const total=document.querySelectorAll('.check-item').length;
+  const items=document.querySelectorAll('.check-item');
   const done=document.querySelectorAll('.check-item.done').length;
-  const pct=Math.round((done/total)*100);
+  const total=items.length;
+  const pct=total?Math.round((done/total)*100):0;
   document.getElementById('dayRing').style.strokeDashoffset=132-(pct/100)*132;
   document.getElementById('ringPct').textContent=pct+'%';
 }
 
-function chipToggle(el,group){
-  const day=viewingDay||state.currentDay;
-  if(!state.dayData[day])state.dayData[day]={checks:[]};
-  document.querySelectorAll('[onclick*="'+group+'"]').forEach(c=>c.classList.remove('selected'));
-  el.classList.add('selected');state.dayData[day][group]=el.textContent;save();
-}
-
 function saveNotes(){
   const day=viewingDay||state.currentDay;
-  if(!state.dayData[day])state.dayData[day]={checks:[]};
-  state.dayData[day].notes=document.getElementById('dayNotes').value;save();
+  if(!state.dayData[day]) state.dayData[day]={checks:[],notes:''};
+  state.dayData[day].notes=document.getElementById('dayNotes').value;
+  save();
 }
 
+// ── COMPLETE DAY + CELEBRATION ──
 function completeDay(){
-  const phase=getCurrentPhase();
-  if(!state.completedDays.includes(state.currentDay))state.completedDays.push(state.currentDay);
-  document.getElementById('completeMsg').textContent=COMPLETE_MSGS[phase]||'One day stronger.';
-  document.getElementById('completeOverlay').classList.add('show');save();
-}
-
-function showPhaseModal(){
-  document.getElementById('modalLastPeriod').value=state.lastPeriodDate||'';
-  document.getElementById('modalCycleLength').value=state.cycleLength||28;
-  document.getElementById('modalPeriodLength').value=state.periodLength||5;
-  modalPhaseOverride=state.phaseOverride||null;
-  document.querySelectorAll('#modalPhaseOptions .phase-option').forEach(o=>{
-    o.classList.toggle('selected',o.querySelector('.phase-name').textContent===modalPhaseOverride);
-  });
-  document.getElementById('phaseModal').classList.add('show');
-  document.body.style.overflow='hidden';
-}
-
-function hidePhaseModal(){
-  document.getElementById('phaseModal').classList.remove('show');
-  document.body.style.overflow='';
-  modalPhaseOverride=null;
-}
-
-function selectModalPhase(el,phase){
-  document.querySelectorAll('#modalPhaseOptions .phase-option').forEach(o=>o.classList.remove('selected'));
-  if(modalPhaseOverride===phase){modalPhaseOverride=null;}
-  else{el.classList.add('selected');modalPhaseOverride=phase;}
-}
-
-function savePhaseModal(){
-  const lp=document.getElementById('modalLastPeriod').value;
-  const cl=parseInt(document.getElementById('modalCycleLength').value)||28;
-  const pl=parseInt(document.getElementById('modalPeriodLength').value)||5;
-  if(lp) state.lastPeriodDate=lp;
-  state.cycleLength=cl;
-  state.periodLength=pl;
-  state.phaseOverride=modalPhaseOverride;
-  save();hidePhaseModal();renderTracker();
+  if(!state.completedDays.includes(state.currentDay)) state.completedDays.push(state.currentDay);
+  save();
+  if(state.currentDay===75){
+    showCelebration();
+  } else {
+    const msg=COMPLETE_MSGS[Math.floor(Math.random()*COMPLETE_MSGS.length)];
+    document.getElementById('completeMsg').textContent=msg;
+    document.getElementById('completeOverlay').classList.add('show');
+  }
 }
 
 function nextDay(){
   document.getElementById('completeOverlay').classList.remove('show');
-  if(state.currentDay<75)state.currentDay++;
-  viewingDay=null;save();renderTracker();window.scrollTo(0,0);
+  if(state.currentDay<75) state.currentDay++;
+  viewingDay=null;
+  save();renderChecklist();renderTracker();window.scrollTo(0,0);
 }
 
+function showCelebration(){
+  document.getElementById('celebrationOverlay').classList.add('show');
+  launchConfetti();
+}
+
+function hideCelebration(){
+  document.getElementById('celebrationOverlay').classList.remove('show');
+  document.getElementById('confettiContainer').innerHTML='';
+}
+
+function launchConfetti(){
+  const container=document.getElementById('confettiContainer');
+  container.innerHTML='';
+  const colours=['#ff5c3a','#ff8a70','#a78bfa','#4ade80','#facc15','#fff'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    el.className='confetti';
+    el.style.cssText=`
+      left:${Math.random()*100}%;
+      background:${colours[Math.floor(Math.random()*colours.length)]};
+      width:${6+Math.random()*8}px;
+      height:${6+Math.random()*8}px;
+      animation-duration:${2+Math.random()*3}s;
+      animation-delay:${Math.random()*2}s;
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+    `;
+    container.appendChild(el);
+  }
+}
+
+// ── RULES DRAWER ──
+function showInfo(){
+  const content=document.getElementById('rulesContent');
+  content.innerHTML='';
+  if(!state.selectedHabits||!state.selectedHabits.length){
+    content.innerHTML='<p style="color:var(--muted);font-size:14px;padding:16px 0;">No habits selected.</p>';
+  } else {
+    state.selectedHabits.forEach(id=>{
+      const h=ALL_HABITS.find(x=>x.id===id);
+      if(!h) return;
+      const rule=document.createElement('div');
+      rule.className='info-rule';
+      rule.innerHTML=`<div class="info-rule-title">${h.icon} ${h.name}</div><div class="info-rule-body">${h.sub}</div>`;
+      content.appendChild(rule);
+    });
+  }
+  document.getElementById('infoDrawer').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+
+function hideInfo(){
+  document.getElementById('infoDrawer').classList.remove('show');
+  document.body.style.overflow='';
+}
+
+// ── CALENDAR ──
 function renderCalendar(){
-  const year=calViewDate.getFullYear(),month=calViewDate.getMonth();
-  const today=new Date();today.setHours(0,0,0,0);
-  const start=new Date(state.startDate);start.setHours(0,0,0,0);
+  const year=calViewDate.getFullYear(), month=calViewDate.getMonth();
+  const today=new Date(); today.setHours(0,0,0,0);
+  const start=new Date(state.startDate); start.setHours(0,0,0,0);
   document.getElementById('calMonthTitle').textContent=calViewDate.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
-  const grid=document.getElementById('calGrid');grid.innerHTML='';
-  ['M','T','W','T','F','S','S'].forEach(l=>{const lbl=document.createElement('div');lbl.className='cal-day-label';lbl.textContent=l;grid.appendChild(lbl);});
-  let dow=new Date(year,month,1).getDay();dow=dow===0?6:dow-1;
+  const grid=document.getElementById('calGrid'); grid.innerHTML='';
+  ['M','T','W','T','F','S','S'].forEach(l=>{const d=document.createElement('div');d.className='cal-day-label';d.textContent=l;grid.appendChild(d);});
+  let dow=new Date(year,month,1).getDay(); dow=dow===0?6:dow-1;
   for(let i=0;i<dow;i++){const e=document.createElement('div');e.className='cal-cell empty';grid.appendChild(e);}
   const dim=new Date(year,month+1,0).getDate();
   for(let d=1;d<=dim;d++){
-    const cd=new Date(year,month,d);cd.setHours(0,0,0,0);
+    const cd=new Date(year,month,d); cd.setHours(0,0,0,0);
     const dn=Math.round((cd-start)/86400000)+1;
     const inProg=dn>=1&&dn<=75;
-    const isToday=cd.getTime()===today.getTime();
     const isFuture=cd>today;
-    const cell=document.createElement('div');cell.className='cal-cell';
-    if(!inProg||isFuture)cell.classList.add('future');
-    if(state.completedDays.includes(dn))cell.classList.add('completed');
-    if(isToday)cell.classList.add('today-cell');
-    if(viewingDay===dn)cell.classList.add('viewing');
+    const cell=document.createElement('div'); cell.className='cal-cell';
+    if(!inProg||isFuture) cell.classList.add('future');
+    if(state.completedDays.includes(dn)) cell.classList.add('completed');
+    if(cd.getTime()===today.getTime()) cell.classList.add('today-cell');
+    if(viewingDay===dn) cell.classList.add('viewing');
     cell.innerHTML='<span class="cal-cell-num">'+d+'</span>'+(state.completedDays.includes(dn)?'<div class="cal-cell-dot"></div>':'');
-    if(inProg&&!isFuture)cell.onclick=()=>viewDay(dn,cd);
+    if(inProg&&!isFuture) cell.onclick=()=>viewDay(dn,cd);
     grid.appendChild(cell);
   }
 }
 
 function viewDay(dn,date){
-  viewingDay=dn;renderCalendar();
-  const detail=document.getElementById('dayDetail');detail.style.display='block';
-  const data=state.dayData[dn]||{};const checks=data.checks||[];
+  viewingDay=dn; renderCalendar();
+  const detail=document.getElementById('dayDetail'); detail.style.display='block';
+  const data=state.dayData[dn]||{}; const checks=data.checks||[];
   const isToday=dn===state.currentDay;
   const dateStr=date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  detail.innerHTML='<div class="day-detail-header"><div><div class="day-detail-title">Day '+dn+'</div><div class="day-detail-date">'+dateStr+'</div></div>'+(isToday?'<button class="day-detail-edit" onclick="switchTab(\'today\')">Go to today</button>':'<button class="day-detail-edit" onclick="editDay('+dn+')">Edit day</button>')+'</div><div class="day-detail-checks">'+CHECK_LABELS.map((l,i)=>'<div class="detail-check-row"><div class="detail-dot'+(checks.includes(i)?' done':'')+'"></div><div class="detail-check-name'+(checks.includes(i)?' done':'')+'">'+l+'</div></div>').join('')+'</div>'+(data.energy||data.mood||data.notes?'<div style="padding:12px 20px 16px;border-top:1px solid var(--border);">'+(data.energy?'<span style="font-size:12px;color:var(--muted);">Energy: <strong style="color:var(--deep)">'+data.energy+'</strong></span>':'')+(data.mood?'<span style="font-size:12px;color:var(--muted);margin-left:12px;">Mood: <strong style="color:var(--deep)">'+data.mood+'</strong></span>':'')+(data.notes?'<div style="font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5;">'+data.notes+'</div>':'')+'</div>':'<div class="no-data">No data logged for this day yet.</div>');
+  const habitsHtml=state.selectedHabits.map((id,idx)=>{
+    const h=ALL_HABITS.find(x=>x.id===id);
+    if(!h) return '';
+    const done=checks.includes(idx);
+    return `<div class="detail-check-row"><div class="detail-dot${done?' done':''}"></div><div class="detail-check-name${done?' done':''}">${h.icon} ${h.name}</div></div>`;
+  }).join('');
+  detail.innerHTML=`<div class="day-detail-header"><div><div class="day-detail-title">Day ${dn}</div><div class="day-detail-date">${dateStr}</div></div>${isToday?`<button class="day-detail-edit" onclick="switchTab('today')">Today</button>`:`<button class="day-detail-edit" onclick="editDay(${dn})">Edit</button>`}</div><div>${habitsHtml||'<div class="no-data">No data logged.</div>'}</div>${data.notes?`<div style="padding:12px 20px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);line-height:1.5;">${data.notes}</div>`:''}`;
   detail.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 function editDay(dn){
-  viewingDay=dn;state.currentDay=dn;
-  switchTab('today');renderTracker();
+  viewingDay=dn; state.currentDay=dn;
+  switchTab('today'); renderChecklist(); renderTracker();
 }
 
 function calPrev(){calViewDate.setMonth(calViewDate.getMonth()-1);renderCalendar();}
 function calNext(){calViewDate.setMonth(calViewDate.getMonth()+1);renderCalendar();}
-function showInfo(){document.getElementById('infoDrawer').classList.add('show');document.body.style.overflow='hidden';}
-function hideInfo(){document.getElementById('infoDrawer').classList.remove('show');document.body.style.overflow='';}
+
+// ── PERSIST ──
 function save(){try{localStorage.setItem('75strong',JSON.stringify(state));}catch(e){}}
 
-document.getElementById('startDate').value=new Date().toISOString().split('T')[0];
-document.addEventListener('keydown',e=>{if(e.key==='Escape')hideInfo();});
+function loadExisting(){
+  const saved=localStorage.getItem('75strong');
+  if(saved){
+    try{
+      state=JSON.parse(saved);
+      state.startDate=new Date(state.startDate);
+      if(!state.dayData) state.dayData={};
+      if(!state.selectedHabits) state.selectedHabits=[];
+      renderChecklist();renderTracker();goTo('tracker');
+    } catch(e){alert('Error loading saved data.');}
+  } else {
+    goTo('setup');
+  }
+}
 
-// Auto-load if saved session exists
+// ── INIT ──
+document.getElementById('startDate').value=new Date().toISOString().split('T')[0];
+document.getElementById('dot0').classList.add('done');
+
 const _saved=localStorage.getItem('75strong');
-if(_saved){try{state=JSON.parse(_saved);state.startDate=new Date(state.startDate);if(!state.dayData)state.dayData={};renderTracker();goTo('tracker');}catch(e){}}
+if(_saved){try{state=JSON.parse(_saved);state.startDate=new Date(state.startDate);if(!state.dayData)state.dayData={};if(!state.selectedHabits)state.selectedHabits=[];renderChecklist();renderTracker();goTo('tracker');}catch(e){}}
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js');});}</script>
 </body>
